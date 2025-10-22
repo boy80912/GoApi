@@ -70,7 +70,7 @@ func getAllUsers(c *gin.Context) {
 
 	
 
-	var users []map[string]interface{}
+	var users []map[string]interface{} // ความหมายเปรียบกับ js เป็น array ที่มีโครงสร้างแบบ obj โดยมีชื่อ เป็น String และ value เป็น type อะไรก็ได้
 	for rows.Next() {
 		var uid int
 		var uname, ugroup string
@@ -104,3 +104,4 @@ func getUserByID(c *gin.Context) {
 
 	c.JSON(http.StatusOK, gin.H{"uid": uid, "uname": uname, "ugroup": ugroup})
 }
+
